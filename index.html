@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correction - Tableaux à Double Entrée CAP AEPE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .correction-card {
+            background: #f8f9fa;
+            border-left: 5px solid #fa709a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .correction-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #56ab2f;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .explanation {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 2px solid #e9ecef;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .explanation-title::before {
+            content: "💡";
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        .explanation-text {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .operation {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 10px 0;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .answer {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table td {
+            border: 2px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table td:first-child {
+            background: #e7f3ff;
+            font-weight: bold;
+        }
+
+        .tableau-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        .btn-retour {
+            margin-top: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .btn-retour:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-pdf {
+            margin-top: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(86, 171, 47, 0.4);
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(86, 171, 47, 0.6);
+        }
+
+        .btn-pdf:active {
+            transform: translateY(-1px);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .correction-card {
+                page-break-inside: avoid;
+            }
+            .btn-retour, .btn-pdf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✅ Correction des Exercices</h1>
+            <p>Tableaux à Double Entrée - CAP AEPE</p>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">✏️</span>Correction détaillée
+                </div>
+
+                <!-- CORRECTION EXERCICE 1 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <strong>Lecture simple</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 1 : Combien d'enfants de 3 ans font des comptines ?</div>
+                        <div class="explanation-text">
+                            Pour répondre, je cherche l'intersection entre la ligne "Comptines" et la colonne "3 ans" dans le tableau.
+                        </div>
+                        <div class="answer">Réponse : 3 enfants de 3 ans font des comptines</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 2 : Combien d'enfants font des jeux libres en tout ?</div>
+                        <div class="explanation-text">
+                            Je dois additionner tous les enfants de la ligne "Jeux libres" : 2 ans + 3 ans + 4 ans.
+                        </div>
+                        <div class="operation">3 + 4 + 5 = 12 enfants</div>
+                        <div class="answer">Réponse : 12 enfants font des jeux libres en tout</div>
+                    </div>
+                </div>
+
+                <!-- CORRECTION EXERCICE 2 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        <strong>Totaux par ligne</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Pour calculer le total d'enfants par activité, je dois additionner toutes les colonnes pour chaque ligne.
+                        </div>
+                        <div class="operation">
+                            Jeux libres : 3 + 4 + 5 = 12 enfants<br>
+                            Comptines : 2 + 3 + 2 = 7 enfants
+                        </div>
+                        <div class="answer">Réponse : Jeux libres = 12 enfants ; Comptines = 7 enfants</div>
+                    </div>
+                </div>
+
+                <!-- CORRECTION EXERCICE 3 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        <strong>Totaux par colonne</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Pour calculer le total d'enfants par âge, je dois additionner toutes les lignes pour chaque colonne.
+                        </div>
+                        <div class="operation">
+                            2 ans : 3 + 2 = 5 enfants<br>
+                            3 ans : 4 + 3 = 7 enfants<br>
+                            4 ans : 5 + 2 = 7 enfants
+                        </div>
+                        <div class="answer">Réponse : 2 ans = 5 enfants ; 3 ans = 7 enfants ; 4 ans = 7 enfants</div>
+                    </div>
+                </div>
+
+                <!-- CORRECTION EXERCICE 4 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        <strong>Analyse</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 1 : Quelle est l'alimentation préférée des 4 ans ?</div>
+                        <div class="explanation-text">
+                            Je regarde la colonne "4 ans" et je cherche la valeur la plus élevée. Purée = 2, Compote = 5.
+                        </div>
+                        <div class="answer">Réponse : Les 4 ans préfèrent la compote (5 enfants)</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 2 : Combien d'enfants mangent de la compote en tout ?</div>
+                        <div class="explanation-text">
+                            Je dois additionner tous les enfants de la ligne "Compote" : 2 ans + 3 ans + 4 ans.
+                        </div>
+                        <div class="operation">3 + 4 + 5 = 12 enfants</div>
+                        <div class="answer">Réponse : 12 enfants mangent de la compote en tout</div>
+                    </div>
+                </div>
+
+                <!-- CORRECTION EXERCICE 5 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        <strong>Compléter un tableau</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Raisonnement :</div>
+                        <div class="explanation-text">
+                            Je lis attentivement les informations données et je place chaque valeur dans la bonne case du tableau.
+                        </div>
+                        <div class="tableau-container">
+                            <table>
+                                <tr>
+                                    <th>Activité / Âge</th>
+                                    <th>2 ans</th>
+                                    <th>3 ans</th>
+                                    <th>4 ans</th>
+                                </tr>
+                                <tr>
+                                    <td>Dessin</td>
+                                    <td>3</td>
+                                    <td>4</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>Pâte à modeler</td>
+                                    <td>2</td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="answer">Le tableau est maintenant complet !</div>
+                    </div>
+                </div>
+
+                <!-- CORRECTION EXERCICE 6 -->
+                <div class="correction-card">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        <strong>Emploi du temps hebdomadaire</strong>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 1 : Quelle activité a lieu le mercredi à 14h ?</div>
+                        <div class="explanation-text">
+                            Je cherche l'intersection entre la colonne "Mercredi" et la ligne "14h - 15h".
+                        </div>
+                        <div class="answer">Réponse : Sortie parc</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 2 : Combien de fois dans la semaine y a-t-il de la motricité ?</div>
+                        <div class="explanation-text">
+                            Je cherche le mot "Motricité" dans tout le tableau et je compte le nombre d'occurrences.
+                        </div>
+                        <div class="operation">Lundi 10h-11h et Jeudi 10h-11h = 2 fois</div>
+                        <div class="answer">Réponse : 2 fois dans la semaine</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 3 : À quel moment de la journée les enfants mangent-ils ?</div>
+                        <div class="explanation-text">
+                            Je cherche la ligne "Repas" dans le tableau et je regarde l'horaire correspondant.
+                        </div>
+                        <div class="answer">Réponse : De 11h à 12h (tous les jours)</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title">Question 4 : Quels jours n'y a-t-il PAS de sieste ?</div>
+                        <div class="explanation-text">
+                            Je regarde la ligne "14h - 15h" et je cherche les jours où il n'y a pas écrit "Sieste".
+                        </div>
+                        <div class="answer">Réponse : Le mercredi (il y a "Sortie parc" à la place)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎉 Bravo d'avoir terminé tous les exercices !</p>
+            <p>N'hésite pas à revenir sur les explications si tu as besoin.</p>
+            <button onclick="window.print()" class="btn-pdf">📄 Télécharger en PDF</button>
+            <button onclick="window.location.href='https://luciole1990.github.io/tableaux_double_entree'" class="btn-retour">← Retour aux exercices</button>
+        </footer>
+    </div>
+</body>
+</html>
